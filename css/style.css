@@ -514,7 +514,7 @@ footer[id] {
 .hero {
   position: relative;
   display: grid;
-  min-height: min(48rem, calc(100svh - 7.5rem));
+  min-height: clamp(30rem, 66svh, 41rem);
   align-items: center;
   isolation: isolate;
   overflow: hidden;
@@ -527,8 +527,8 @@ footer[id] {
   z-index: -1;
   inset: 0;
   background:
-    linear-gradient(90deg, rgb(9 38 29 / 86%) 0%, rgb(12 47 36 / 69%) 48%, rgb(12 47 36 / 20%) 100%),
-    linear-gradient(0deg, rgb(9 38 29 / 35%), transparent 45%);
+    linear-gradient(90deg, rgb(9 38 29 / 78%) 0%, rgb(12 47 36 / 53%) 48%, rgb(12 47 36 / 8%) 100%),
+    linear-gradient(0deg, rgb(9 38 29 / 20%), transparent 45%);
   content: "";
 }
 
@@ -572,12 +572,13 @@ footer[id] {
   height: 100%;
   object-fit: cover;
   object-position: center 43%;
+  filter: none;
 }
 
 .hero__content {
   width: min(100% - (2 * var(--page-gutter)), var(--content-width));
   margin: 0 auto;
-  padding-block: clamp(4rem, 12vw, 8rem);
+  padding-block: clamp(2.75rem, 7vw, 5rem);
 }
 
 .hero .eyebrow {
