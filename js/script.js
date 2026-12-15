@@ -5,13 +5,14 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!form.reportValidity()) return;
       const fields = new FormData(form);
       const subject = `[VFN website] ${fields.get("topic") || "General enquiry"}`;
-      const body = [
-        `Name: ${fields.get("name")}`,
-        `Email: ${fields.get("email")}`,
-        "",
-        String(fields.get("message") || "")
-      ].join("\n");
-      window.location.href = `mailto:info@villagesfuturenet.org?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const body = [`Name: ${fields.get("name")}`, `Email: ${fields.get("email")}`, "", String(fields.get("message") || "")].join("\n");
+      const choices = form.querySelector("[data-email-choices]");
+      if (!choices) return;
+      const params = new URLSearchParams({ to: "info@villagesfuturenet.org", subject, body });
+      choices.querySelector('[data-email-client="default"]').href = `mailto:info@villagesfuturenet.org?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      choices.querySelector('[data-email-client="gmail"]').href = `https://mail.google.com/mail/?view=cm&fs=1&${params}`;
+      choices.querySelector('[data-email-client="outlook"]').href = `https://outlook.office.com/mail/deeplink/compose?${params}`;
+      choices.hidden = false;
     });
   });
 
@@ -59,6 +60,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const slides = Array.from(carousel.querySelectorAll("[data-hero-slide]"));
     const hero = carousel.parentElement;
     const controls = hero.querySelector("[data-hero-controls]");
+    const heroTitle = hero.querySelector("#hero-title");
+    const heroLead = hero.querySelector(".hero__lead");
 
     if (!controls || slides.length < 2) {
       return;
@@ -74,6 +77,18 @@ document.addEventListener("DOMContentLoaded", () => {
     let focusPaused = false;
     let pointerActivated = false;
     let rotationTimer = null;
+    const slideImagesReady = slides.map((slide) => {
+      const image = slide.querySelector("img");
+      if (!image) return Promise.resolve();
+      image.loading = "eager";
+      const loaded = image.complete
+        ? Promise.resolve()
+        : new Promise((resolve) => {
+            image.addEventListener("load", resolve, { once: true });
+            image.addEventListener("error", resolve, { once: true });
+          });
+      return loaded.then(() => (typeof image.decode === "function" ? image.decode().catch(() => {}) : undefined));
+    });
     const indicators = slides.map((slide, index) => {
       const indicator = document.createElement("button");
       indicator.className = "hero__carousel-indicator";
@@ -86,7 +101,16 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     const showSlide = (index) => {
+      const previousImage = slides[activeIndex]?.querySelector("img");
+      if (previousImage) {
+        const previousSource = previousImage.currentSrc || previousImage.src;
+        carousel.style.backgroundImage = `url("${previousSource}")`;
+        carousel.style.backgroundSize = "cover";
+        carousel.style.backgroundPosition = "center 43%";
+      }
       activeIndex = (index + slides.length) % slides.length;
+      if (heroTitle && slides[activeIndex].dataset.heroTitle) heroTitle.textContent = slides[activeIndex].dataset.heroTitle;
+      if (heroLead && slides[activeIndex].dataset.heroLead) heroLead.textContent = slides[activeIndex].dataset.heroLead;
 
       slides.forEach((slide, slideIndex) => {
         const isActive = slideIndex === activeIndex;
@@ -123,9 +147,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (isRotating) {
         rotationTimer = window.setTimeout(() => {
-          showSlide(activeIndex + 1);
-          updateRotation();
-        }, 6000);
+          const nextIndex = (activeIndex + 1) % slides.length;
+          slideImagesReady[nextIndex].then(() => {
+            if (rotationPaused || focusPaused) {
+              updateRotation();
+              return;
+            }
+            showSlide(nextIndex);
+            updateRotation();
+          });
+        }, 5000);
       }
     };
 

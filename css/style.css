@@ -514,7 +514,7 @@ footer[id] {
 .hero {
   position: relative;
   display: grid;
-  min-height: clamp(30rem, 66svh, 41rem);
+  min-height: clamp(24rem, 49svh, 31rem);
   align-items: center;
   isolation: isolate;
   overflow: hidden;
@@ -523,7 +523,7 @@ footer[id] {
 }
 
 @media (max-width: 39.99rem) {
-  .hero { min-height: 34rem; }
+  .hero { min-height: 26rem; }
 }
 
 .hero::after {
@@ -548,12 +548,6 @@ footer[id] {
 .hero__slide { position: absolute; inset: 0; }
 .hero__slide[hidden],
 .hero__carousel-controls[hidden] { display: none; }
-.hero__slide:not([hidden]) { animation: hero-image-fade 420ms ease both; }
-@keyframes hero-image-fade {
-  from { opacity: 0.65; }
-  to { opacity: 1; }
-}
-
 .hero__image {
   position: absolute;
   inset: 0;
@@ -569,7 +563,7 @@ footer[id] {
   z-index: 2;
   width: min(100% - (2 * var(--page-gutter)), var(--content-width));
   margin: 0 auto;
-  padding-block: clamp(2.75rem, 7vw, 5rem);
+  padding-block: clamp(1.5rem, 3.5vw, 3rem);
 }
 
 .hero .eyebrow {
@@ -4838,3 +4832,35 @@ footer[id] {
   }
 }
 
+
+
+/* Get Involved navigation and email app choices */
+.nav-dropdown { position: relative; }
+.nav-dropdown > a::after { margin-left: .35rem; content: "▾"; font-size: .72em; }
+.nav-dropdown__menu { position: absolute; z-index: 120; top: calc(100% - .2rem); left: -.8rem; display: grid; min-width: 12rem; margin: 0; padding: .45rem; border: 1px solid var(--color-border); border-radius: .8rem; background: #fff; box-shadow: 0 1rem 2.4rem rgb(15 42 30 / 18%); list-style: none; opacity: 0; pointer-events: none; transform: translateY(.35rem); transition: opacity 160ms ease, transform 160ms ease; }
+.nav-dropdown:hover .nav-dropdown__menu, .nav-dropdown:focus-within .nav-dropdown__menu { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.nav-dropdown__menu a { display: flex; min-height: 2.65rem; padding-inline: .8rem; border-radius: .45rem; }
+.nav-dropdown__menu a:hover, .nav-dropdown__menu a:focus-visible { background: #eef5ef; }
+.email-options { position: relative; display: inline-block; }
+.email-options summary { color: inherit; cursor: pointer; list-style: none; text-decoration: underline; text-decoration-color: rgb(255 255 255 / 45%); text-underline-offset: .18em; }
+.email-options summary::-webkit-details-marker { display: none; }
+.email-options summary::after { content: " ▾"; font-size: .75em; }
+.email-options__menu { position: absolute; z-index: 50; top: calc(100% + .35rem); left: 0; display: grid; min-width: 12rem; padding: .45rem; border: 1px solid #d9e4dc; border-radius: .7rem; background: #fff; box-shadow: 0 .8rem 2rem rgb(0 0 0 / 17%); }
+.email-options__menu a { padding: .55rem .7rem; border-radius: .35rem; color: #1f392b; text-decoration: none; }
+.email-options__menu a:hover, .email-options__menu a:focus-visible { background: #eef5ef; }
+.site-footer__visit { display: flex; width: fit-content; gap: .35rem; align-items: center; margin-top: .55rem; color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+.site-footer__contact .email-options { display: block; margin-top: .2rem; }
+.email-address { overflow-wrap: anywhere; }
+.involvement-options [id], .contact-main[id], .contact-map-section[id] { scroll-margin-top: 6.5rem; }
+
+@media (max-width: 39.99rem) {
+  .nav-dropdown__menu { position: static; grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0,1fr)); min-width: 0; padding: .2rem; border: 0; border-radius: .3rem; background: #f4f7f4; box-shadow: none; opacity: 1; pointer-events: auto; transform: none; }
+  .nav-dropdown__menu a { font-size: .73rem; white-space: normal; }
+  .nav-dropdown > a { min-height: 2.75rem; }
+}
+
+.contact-form__choices { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+.contact-form__choices[hidden] { display: none; }
+.contact-form__choices p { flex-basis: 100%; margin: 0; font-weight: 700; }
+.contact-form__choices a { display: inline-flex; align-items: center; min-height: 2.6rem; padding: .45rem .8rem; border: 1px solid #b7c9bc; border-radius: 999px; color: #174d3a; font-weight: 650; text-decoration: none; }
+.contact-form__choices a:hover { background: #eef5ef; }
